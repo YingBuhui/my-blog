@@ -3,7 +3,7 @@
   const config = window.$docsify;
   const root = document.documentElement;
   const language = document.querySelector('#language');
-  const theme = document.querySelector('#theme');
+  const theme = document.querySelector('#docsify-darklight-theme');
   const status = document.querySelector('#translation-status');
   if (english) {
     root.lang = 'en';
@@ -20,7 +20,7 @@
   const options = document.querySelector('#language-options');
   const picker = document.querySelector('#language-picker');
   const activeOption = options.querySelector(english ? '[lang="en"]' : '[lang="zh-CN"]');
-  activeOption.setAttribute('aria-current', 'true');
+  activeOption.setAttribute('aria-current', 'page');
 
   function setMenu(open) {
     options.hidden = !open;
@@ -45,7 +45,6 @@
   function showTheme(value) {
     root.dataset.theme = value;
     const dark = value === 'dark';
-    theme.textContent = dark ? '☀' : '☾';
     theme.title = english ? 'Dark mode' : '深色模式';
     theme.setAttribute('aria-label', theme.title);
     theme.setAttribute('aria-pressed', String(dark));
@@ -58,8 +57,9 @@
 
   config.plugins = [function (hook, vm) {
     options.onclick = async event => {
-      const option = event.target.closest('button[lang]');
+      const option = event.target.closest('a[lang]');
       if (!option) return;
+      event.preventDefault();
       if (option === activeOption) {
         setMenu(false);
         language.focus();

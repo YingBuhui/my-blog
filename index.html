@@ -1,33 +1,27 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>我的笔记</title>
   <link rel="stylesheet" href="./assets/vue.css">
-  <link rel="stylesheet" href="./assets/reading.css">
-  <style>
-    :root { --theme-color: #177259; }
-    body { font-family: system-ui, "PingFang SC", sans-serif; }
-    .markdown-section { max-width: 850px; }
-    .markdown-section p { line-height: 1.85; }
-  </style>
+  <link rel="stylesheet" href="./assets/reading.css?v=edcae998c9">
 </head>
 <body>
   <nav id="reading-tools" aria-label="阅读设置">
-    <div id="language-picker">
-      <button id="language" type="button" aria-label="选择语言" title="选择语言" aria-expanded="false" aria-controls="language-options">
+    <div id="language-picker" class="language-switch">
+      <button id="language" class="language-switch__toggle" type="button" aria-label="选择语言" title="选择语言" aria-expanded="false" aria-controls="language-options">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 5h12M7 2h1m-3 6 6 6m-7 0 6-6 2-3m10 17-5-10-5 10m2-4h6"/>
         </svg>
       </button>
-      <div id="language-options" hidden>
-        <button type="button" lang="zh-CN">简体中文</button>
-        <button type="button" lang="en">English</button>
-        <span id="translation-status" role="status"></span>
+      <div id="language-options" class="language-switch__menu" hidden>
+        <a href="#" lang="zh-CN">简体中文<span class="language-switch__check" aria-hidden="true">✓</span></a>
+        <a href="#" lang="en">English<span class="language-switch__check" aria-hidden="true">✓</span></a>
+        <span class="language-switch__status" id="translation-status" role="status"></span>
       </div>
     </div>
-    <button id="theme" type="button"></button>
+    <button id="docsify-darklight-theme" type="button"></button>
   </nav>
   <div id="app">正在打开笔记…</div>
   <script>
@@ -35,12 +29,12 @@
       repo: '424252250/my-blog',
       name: '我的笔记',
       loadSidebar: true,
-      subMaxLevel: 3,
+      subMaxLevel: 4,
       auto2top: true,
       search: { paths: 'auto', placeholder: '搜索笔记', noData: '没有找到相关笔记', namespace: 'personal-notes' }
     };
   </script>
-  <script src="./assets/reading.js"></script>
+  <script src="./assets/reading.js?v=bec48797f8"></script>
   <script src="./assets/docsify.min.js"></script>
   <script src="./assets/search.min.js"></script>
 </body>
