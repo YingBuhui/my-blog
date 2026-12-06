@@ -30,8 +30,18 @@ html[data-theme="dark"] { color-scheme: dark; --theme-color: #83d9b6; }
 html[data-theme="dark"] :is(body, .sidebar, .sidebar-toggle, .search input, #reading-tools) {
   background: #171e22; color: #dbe4e8;
 }
-html[data-theme="dark"] :is(.anchor span, .markdown-section strong, .sidebar a, .app-name-link, .markdown-section em) { color: #dbe4e8; }
-html[data-theme="dark"] .sidebar li.active > a { color: var(--theme-color); }
+html[data-theme="dark"] :is(.anchor span, .markdown-section strong, .app-name-link, .markdown-section em) { color: #dbe4e8; }
+html[data-theme="dark"] .sidebar { --theme-color: #00e676; --directory-link: #b8c0cc; }
 html[data-theme="dark"] .markdown-section :is(code, pre, tr:nth-child(2n)) { background: #273239; color: #e7eced; }
 html[data-theme="dark"] .markdown-section pre .token { color: #a5dbeb; }
 html[data-theme="dark"] .sidebar-toggle { background: #171e22; }
+
+.sidebar {
+  --theme-color: #00c853;
+  --directory-link: #505d6b;
+}
+.sidebar ul li a { color: var(--directory-link); }
+.sidebar ul li.active > a {
+  color: var(--theme-color);
+  border-right-color: currentColor;
+}
