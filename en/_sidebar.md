@@ -1,0 +1,3 @@
+- [Home](/)
+- Study notes
+  - [First note](notes/first-note.md)

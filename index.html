@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>我的笔记</title>
   <link rel="stylesheet" href="./assets/vue.css">
+  <link rel="stylesheet" href="./assets/reading.css">
   <style>
     :root { --theme-color: #177259; }
     body { font-family: system-ui, "PingFang SC", sans-serif; }
@@ -13,9 +14,15 @@
   </style>
 </head>
 <body>
+  <nav id="reading-tools" aria-label="阅读设置">
+    <button id="language" type="button">English</button>
+    <button id="theme" type="button"></button>
+    <span id="translation-status" role="status"></span>
+  </nav>
   <div id="app">正在打开笔记…</div>
   <script>
     window.$docsify = {
+      repo: '424252250/my-blog',
       name: '我的笔记',
       loadSidebar: true,
       subMaxLevel: 3,
@@ -23,6 +30,7 @@
       search: { paths: 'auto', placeholder: '搜索笔记', noData: '没有找到相关笔记', namespace: 'personal-notes' }
     };
   </script>
+  <script src="./assets/reading.js"></script>
   <script src="./assets/docsify.min.js"></script>
   <script src="./assets/search.min.js"></script>
 </body>
