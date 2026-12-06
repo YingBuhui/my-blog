@@ -6,7 +6,7 @@
 
 <!-- language-switch:end -->
 
-[访问我的博客](https://424252250.github.io/my-blog/)
+[访问我的博客](https://yingbuhui.github.io/my-blog/)
 
 ## 学习笔记
 

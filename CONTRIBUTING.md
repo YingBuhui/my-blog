@@ -16,7 +16,7 @@
 
 在 `index.html` 的 Docsify 配置中维护站名、搜索、阅读主题、分页和公告。中英文公告分别用 `announcementBubble.text` 和 `englishText`，清空文案或将 `enabled` 设为 `false` 可关闭公告。部分阅读插件、字体和样式由 CDN 提供。
 
-- **评论**使用仓库自己的 Discussions 和 Announcements 分类。给 `424252250/my-blog` [安装 giscus](https://github.com/apps/giscus) 后，读者可在文章下评论。运行 `npm run giscus:sync` 会按仓库现有讨论更新映射。
+- **评论**使用仓库自己的 Discussions 和 Announcements 分类。给 `YingBuhui/my-blog` [安装 giscus](https://github.com/apps/giscus) 后，读者可在文章下评论。运行 `npm run giscus:sync` 会按仓库现有讨论更新映射。
 - **自动翻译**使用 GitHub Actions。将自己的 `DEEPSEEK_API_KEY` 存入仓库的 Actions secrets，可按需设置 `DEEPSEEK_BASE_URL` 和 `DEEPSEEK_MODEL`。在 Settings → Actions → General 允许 GitHub Actions 创建拉取请求。提交中文 Markdown 后，工作流通过模型 API 生成英文翻译并提交 PR，合并后上线。没有密钥时跳过翻译。模型调用按供应商规则计费。
 - **访问统计**使用 GA4。把自己的衡量 ID（以 `G-` 开头）填入 `index.html` 的 `gtag` 即可启用；留空时不加载统计脚本。
 

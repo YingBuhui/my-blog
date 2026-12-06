@@ -6,7 +6,7 @@
 
 <!-- language-switch:end -->
 
-[Visit my blog](https://424252250.github.io/my-blog/#/translations/en/)
+[Visit my blog](https://yingbuhui.github.io/my-blog/#/translations/en/)
 
 ## Study notes
 

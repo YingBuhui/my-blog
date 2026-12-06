@@ -2,7 +2,7 @@ const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const DEFAULT_REPOSITORY = "424252250/my-blog";
+const DEFAULT_REPOSITORY = "YingBuhui/my-blog";
 const START_MARKER = "  // giscus-discussions:start";
 const END_MARKER = "  // giscus-discussions:end";
 const ROUTES_START_MARKER = "  // giscus-routes:start";

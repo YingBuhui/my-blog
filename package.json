@@ -2,7 +2,7 @@
   "name": "my-blog",
   "version": "1.0.0",
   "description": "我的笔记 · Docsify 个人博客",
-  "author": "424252250",
+  "author": "YingBuhui",
   "private": true,
   "scripts": {
     "format": "prettier --write package.json \"scripts/**/*.{js,cjs,mjs}\"",
