@@ -1,4 +1,4 @@
-- [Home](/)
+- [Home](README.md)
 - Study notes
   - [First note](notes/first-note.md)
 

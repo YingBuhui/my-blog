@@ -1,5 +1,11 @@
 # 我的笔记
 
+<!-- language-switch:start -->
+
+**简体中文** · [English](translations/en/README.md)
+
+<!-- language-switch:end -->
+
 [访问我的博客](https://424252250.github.io/my-blog/)
 
 ## 学习笔记
