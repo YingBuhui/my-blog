@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的笔记</title>
+  <link rel="stylesheet" href="./assets/vue.css">
+  <style>
+    :root { --theme-color: #177259; }
+    body { font-family: system-ui, "PingFang SC", sans-serif; }
+    .markdown-section { max-width: 850px; }
+    .markdown-section p { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <div id="app">正在打开笔记…</div>
+  <script>
+    window.$docsify = {
+      name: '我的笔记',
+      loadSidebar: true,
+      subMaxLevel: 3,
+      auto2top: true,
+      search: { paths: 'auto', placeholder: '搜索笔记', noData: '没有找到相关笔记', namespace: 'personal-notes' }
+    };
+  </script>
+  <script src="./assets/docsify.min.js"></script>
+  <script src="./assets/search.min.js"></script>
+</body>
+</html>
