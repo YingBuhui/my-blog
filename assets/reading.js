@@ -12,9 +12,35 @@
     config.search.placeholder = 'Search notes';
     config.search.noData = 'No matching notes';
     config.search.namespace += '-en';
-    language.textContent = '简体中文';
+    language.title = 'Choose language';
+    language.setAttribute('aria-label', language.title);
     document.querySelector('#reading-tools').ariaLabel = 'Reading settings';
   }
+
+  const options = document.querySelector('#language-options');
+  const picker = document.querySelector('#language-picker');
+  const activeOption = options.querySelector(english ? '[lang="en"]' : '[lang="zh-CN"]');
+  activeOption.setAttribute('aria-current', 'true');
+
+  function setMenu(open) {
+    options.hidden = !open;
+    language.setAttribute('aria-expanded', String(open));
+    status.textContent = '';
+    if (open) activeOption.focus();
+  }
+  language.onclick = () => setMenu(options.hidden);
+  document.addEventListener('click', event => {
+    if (!picker.contains(event.target)) setMenu(false);
+  });
+  picker.addEventListener('focusout', event => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget)) setMenu(false);
+  });
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      setMenu(false);
+      language.focus();
+    }
+  });
 
   function showTheme(value) {
     root.dataset.theme = value;
@@ -31,7 +57,14 @@
   };
 
   config.plugins = [function (hook, vm) {
-    language.onclick = async () => {
+    options.onclick = async event => {
+      const option = event.target.closest('button[lang]');
+      if (!option) return;
+      if (option === activeOption) {
+        setMenu(false);
+        language.focus();
+        return;
+      }
       const current = location.href;
       const target = new URL(current);
       if (english) target.searchParams.delete('lang');
@@ -40,7 +73,7 @@
       const file = (english ? './' : './en/') + page + '.md';
       try {
         const response = await fetch(file, { method: 'HEAD' });
-        if (current !== location.href) return;
+        if (current !== location.href || options.hidden) return;
         if (response.ok) location.assign(target.href.split('#')[0] + '#' + vm.route.path);
         else status.textContent = english ? 'Chinese version unavailable' : '本篇暂无英文版';
       } catch {
@@ -49,7 +82,7 @@
     };
 
     hook.doneEach(() => {
-      status.textContent = '';
+      setMenu(false);
       const article = document.querySelector('.markdown-section');
       if (!article) return;
       article.querySelector('.reading-time')?.remove();
