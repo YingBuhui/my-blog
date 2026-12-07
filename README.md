@@ -8,10 +8,6 @@
 
 [访问我的博客](https://yingbuhui.github.io/my-blog/)
 
-## 学习笔记
+## 文章目录
 
-- [第一篇笔记](notes/first-note.md)
-
-## 01 写作参考
-
-- [第 1 章 写一篇有目录的笔记](notes/writing-guide.md)
+[查看完整目录](_sidebar.md ":include")
